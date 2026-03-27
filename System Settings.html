@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Architectural Ledger - Global Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "tertiary-fixed-dim": "#ffb783",
+                "primary": "#4648d4",
+                "outline": "#767586",
+                "on-primary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#131b2e",
+                "surface-bright": "#faf8ff",
+                "surface-container-highest": "#dae2fd",
+                "tertiary-container": "#b55d00",
+                "background": "#faf8ff",
+                "primary-container": "#6063ee",
+                "surface-dim": "#d2d9f4",
+                "secondary-fixed-dim": "#b9c7df",
+                "surface-container-low": "#f2f3ff",
+                "tertiary-fixed": "#ffdcc5",
+                "primary-fixed-dim": "#c0c1ff",
+                "tertiary": "#904900",
+                "inverse-surface": "#283044",
+                "inverse-primary": "#c0c1ff",
+                "on-tertiary-container": "#fffbff",
+                "on-surface-variant": "#464554",
+                "surface-container-high": "#e2e7ff",
+                "on-tertiary-fixed": "#301400",
+                "error-container": "#ffdad6",
+                "secondary-container": "#d5e3fc",
+                "on-primary-fixed": "#07006c",
+                "on-secondary-fixed-variant": "#3a485b",
+                "on-tertiary-fixed-variant": "#703700",
+                "error": "#ba1a1a",
+                "surface-variant": "#dae2fd",
+                "primary-fixed": "#e1e0ff",
+                "on-secondary-container": "#57657a",
+                "secondary": "#515f74",
+                "inverse-on-surface": "#eef0ff",
+                "on-secondary-fixed": "#0d1c2e",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed-variant": "#2f2ebe",
+                "secondary-fixed": "#d5e3fc",
+                "surface-container": "#eaedff",
+                "on-error-container": "#93000a",
+                "on-background": "#131b2e",
+                "on-secondary": "#ffffff",
+                "surface": "#faf8ff",
+                "surface-tint": "#494bd6",
+                "outline-variant": "#c7c4d7",
+                "on-primary-container": "#fffbff",
+                "on-error": "#ffffff"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #faf8ff;
+            color: #131b2e;
+            font-family: 'Inter', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 bg-slate-900 dark:bg-black docked left-0 h-screen w-20 hover:w-64 transition-all duration-300 z-40 shadow-2xl group">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-indigo-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-sm" data-icon="architecture">architecture</span>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity overflow-hidden whitespace-nowrap">
+<h1 class="text-indigo-400 font-bold tracking-widest uppercase text-xs">Architectural Ledger</h1>
+<p class="text-[10px] text-slate-500 font-medium">Premium POS v1.0</p>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-2">
+<!-- Nav Item: Dashboard -->
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors group/item" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="opacity-0 group-hover:opacity-100 font-manrope tracking-tight text-sm font-medium transition-opacity">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors group/item" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="opacity-0 group-hover:opacity-100 font-manrope tracking-tight text-sm font-medium transition-opacity">Sales</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors group/item" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="opacity-0 group-hover:opacity-100 font-manrope tracking-tight text-sm font-medium transition-opacity">Products</span>
+</a>
+<!-- Active State: Settings -->
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg bg-indigo-600/10 text-indigo-400 border-r-4 border-indigo-500 font-bold group/item" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="opacity-0 group-hover:opacity-100 font-manrope tracking-tight text-sm transition-opacity">Settings</span>
+</a>
+</nav>
+<div class="px-3 mt-auto">
+<div class="p-3 bg-slate-800/50 rounded-xl overflow-hidden group-hover:w-full">
+<div class="flex items-center gap-3">
+<img alt="Store Logo" class="w-8 h-8 rounded-lg object-cover" data-alt="minimalist architectural studio logo with clean geometric lines on a soft grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClPZB_QUFo_XkysDQu3LN0okVHjl5veHp-k13y555tRCZ1IbpJaytZ8vPPyRa7v3YK_dN0Rhpl05FPis-H65LIqnakZkHDv8bg60yjUGeqAlAh6ZKhI03irMbKgK3oEGreLaIn8pOEEM_V4TmkBzQVUN-hApiJNOX3wOaCa7wZPgL1SuMwFAIkjx4YLwoU_OAQf6qGOGHXWsyX6HSbbVDESr2t_0tESQ530Q8-FjFCwZPWEDruzf_aOgDz38JMrJa2HIR1qk5R"/>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity overflow-hidden">
+<p class="text-xs font-bold text-slate-200 truncate">Studio Admin</p>
+<p class="text-[10px] text-slate-500">Main Branch</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<div class="flex-1 ml-20 flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<header class="flex justify-between items-center h-20 px-12 bg-[#faf8ff] dark:bg-slate-950 z-30">
+<div class="flex items-center gap-8">
+<h2 class="font-manrope text-2xl font-black text-slate-900 dark:text-slate-100">Global Configuration</h2>
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border-none focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+<span class="material-symbols-outlined text-slate-400 mr-2 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-inter text-slate-600 w-64" placeholder="Search parameters..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-indigo-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-indigo-600 transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-2.5 rounded-xl font-manrope text-sm font-bold shadow-lg shadow-indigo-500/20 hover:scale-[1.02] active:scale-95 transition-all">
+                    New Sale
+                </button>
+</div>
+</header>
+<main class="flex-1 px-12 pb-32">
+<!-- Settings Layout: 2 Columns -->
+<div class="grid grid-cols-12 gap-12 mt-8">
+<!-- Left Column: Categories Sidebar -->
+<nav class="col-span-3 space-y-1">
+<h3 class="font-manrope text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400 mb-6 px-4">System Units</h3>
+<button class="w-full flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-xl text-primary font-semibold text-sm transition-all border-none">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings_suggest">settings_suggest</span>
+                        General Settings
+                    </button>
+<button class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-surface-container-low rounded-xl font-medium text-sm transition-all border-none">
+<span class="material-symbols-outlined text-[20px]" data-icon="storefront">storefront</span>
+                        Store Information
+                    </button>
+<button class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-surface-container-low rounded-xl font-medium text-sm transition-all border-none">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+                        Payments &amp; Gateway
+                    </button>
+<button class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-surface-container-low rounded-xl font-medium text-sm transition-all border-none">
+<span class="material-symbols-outlined text-[20px]" data-icon="percent">percent</span>
+                        Taxes &amp; Compliance
+                    </button>
+<button class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-surface-container-low rounded-xl font-medium text-sm transition-all border-none">
+<span class="material-symbols-outlined text-[20px]" data-icon="receipt_long">receipt_long</span>
+                        Receipt Design
+                    </button>
+<button class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-surface-container-low rounded-xl font-medium text-sm transition-all border-none">
+<span class="material-symbols-outlined text-[20px]" data-icon="hub">hub</span>
+                        Integrations
+                    </button>
+<button class="w-full flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-surface-container-low rounded-xl font-medium text-sm transition-all border-none">
+<span class="material-symbols-outlined text-[20px]" data-icon="terminal">terminal</span>
+                        Advanced Logic
+                    </button>
+</nav>
+<!-- Right Column: Content Form -->
+<div class="col-span-9 space-y-8">
+<!-- Form Section: Identity -->
+<section class="bg-surface-container-lowest p-10 rounded-[2rem] shadow-sm">
+<div class="flex justify-between items-start mb-10">
+<div>
+<h4 class="font-manrope text-xl font-bold text-on-surface">Store Identity</h4>
+<p class="text-sm text-slate-500 mt-1">Configure your brand appearance for receipts and customer displays.</p>
+</div>
+<div class="relative group">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-highest flex flex-col items-center justify-center border-2 border-dashed border-outline-variant overflow-hidden hover:border-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 mb-1" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Upload Logo</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-6">
+<div class="space-y-2">
+<label class="block font-manrope text-xs font-bold uppercase tracking-wider text-slate-500">Legal Store Name</label>
+<input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 font-inter text-sm focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" type="text" value="Architectural Ledger Studio"/>
+</div>
+<div class="space-y-2">
+<label class="block font-manrope text-xs font-bold uppercase tracking-wider text-slate-500">Base Currency</label>
+<select class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 font-inter text-sm focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all appearance-none">
+<option>USD - US Dollar ($)</option>
+<option>EUR - Euro (€)</option>
+<option>GBP - British Pound (£)</option>
+<option>JPY - Japanese Yen (¥)</option>
+</select>
+</div>
+<div class="col-span-2 space-y-2">
+<label class="block font-manrope text-xs font-bold uppercase tracking-wider text-slate-500">Physical Address</label>
+<textarea class="w-1/2 bg-surface-container-highest border-none rounded-lg px-4 py-3 font-inter text-sm focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" rows="3">888 Blueprint Avenue, Design District
+New York, NY 10012</textarea>
+</div>
+</div>
+</section>
+<!-- Form Section: Fiscal & Compliance -->
+<section class="bg-surface-container-lowest p-10 rounded-[2rem] shadow-sm">
+<div class="mb-10">
+<h4 class="font-manrope text-xl font-bold text-on-surface">Fiscal Compliance</h4>
+<p class="text-sm text-slate-500 mt-1">Manage tax calculations and reporting automation.</p>
+</div>
+<div class="space-y-6">
+<!-- Toggle Item -->
+<div class="flex items-center justify-between py-4 group">
+<div class="flex gap-4 items-center">
+<div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<p class="font-manrope text-sm font-bold text-on-surface">Apply Automatic Sales Tax</p>
+<p class="text-xs text-slate-400">Calculate taxes based on store location and product category.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Form row with zebra-like feel -->
+<div class="grid grid-cols-2 gap-8 pt-4 border-t border-outline-variant/10">
+<div class="space-y-2">
+<label class="block font-manrope text-xs font-bold uppercase tracking-wider text-slate-500">Default Tax Percentage</label>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 font-inter text-sm focus:ring-2 focus:ring-primary/20" type="number" value="8.875"/>
+<span class="absolute right-4 top-3 text-slate-400 font-bold">%</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block font-manrope text-xs font-bold uppercase tracking-wider text-slate-500">Tax ID / VAT Number</label>
+<input class="w-full bg-surface-container-highest border-none rounded-lg px-4 py-3 font-inter text-sm focus:ring-2 focus:ring-primary/20" placeholder="e.g. 12-3456789" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Section: Visual Preferences -->
+<div class="grid grid-cols-2 gap-8">
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm">
+<h4 class="font-manrope text-lg font-bold text-on-surface mb-4">Receipt Template</h4>
+<div class="aspect-video rounded-2xl bg-surface-container-low flex flex-col items-center justify-center p-6 border border-outline-variant/10 group cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-4xl text-slate-300 group-hover:text-primary transition-colors" data-icon="edit_document">edit_document</span>
+<p class="text-xs font-bold text-slate-400 mt-4 uppercase tracking-widest">Minimalist v2.0 Active</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm">
+<h4 class="font-manrope text-lg font-bold text-on-surface mb-4">Round Prices</h4>
+<p class="text-xs text-slate-500 mb-6 italic">Should the system round totals to the nearest decimal?</p>
+<div class="flex gap-4">
+<button class="flex-1 py-3 px-4 rounded-xl border border-primary bg-primary/5 text-primary text-xs font-bold uppercase tracking-tighter">No Rounding</button>
+<button class="flex-1 py-3 px-4 rounded-xl bg-surface-container-highest text-slate-500 text-xs font-bold uppercase tracking-tighter hover:bg-slate-200 transition-colors">Round to .99</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Footer Action Bar -->
+<footer class="fixed bottom-0 left-20 right-0 h-24 bg-surface/80 backdrop-blur-xl border-t border-outline-variant/10 px-12 flex items-center justify-between z-50">
+<div class="flex items-center gap-4">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<p class="text-sm font-medium text-slate-500">All local changes are cached. Push to production to sync.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-8 py-3 text-sm font-bold text-slate-500 hover:text-slate-900 transition-colors font-manrope">Discard Changes</button>
+<button class="bg-primary text-white px-10 py-3.5 rounded-xl font-manrope text-sm font-extrabold shadow-xl shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:-translate-y-0.5 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="cloud_upload">cloud_upload</span>
+                    Save Changes
+                </button>
+</div>
+</footer>
+</div>
+</body></html>

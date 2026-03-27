@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Order History | Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#ffb783",
+              "primary": "#4648d4",
+              "outline": "#767586",
+              "on-primary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#131b2e",
+              "surface-bright": "#faf8ff",
+              "surface-container-highest": "#dae2fd",
+              "tertiary-container": "#b55d00",
+              "background": "#faf8ff",
+              "primary-container": "#6063ee",
+              "surface-dim": "#d2d9f4",
+              "secondary-fixed-dim": "#b9c7df",
+              "surface-container-low": "#f2f3ff",
+              "tertiary-fixed": "#ffdcc5",
+              "primary-fixed-dim": "#c0c1ff",
+              "tertiary": "#904900",
+              "inverse-surface": "#283044",
+              "inverse-primary": "#c0c1ff",
+              "on-tertiary-container": "#fffbff",
+              "on-surface-variant": "#464554",
+              "surface-container-high": "#e2e7ff",
+              "on-tertiary-fixed": "#301400",
+              "error-container": "#ffdad6",
+              "secondary-container": "#d5e3fc",
+              "on-primary-fixed": "#07006c",
+              "on-secondary-fixed-variant": "#3a485b",
+              "on-tertiary-fixed-variant": "#703700",
+              "error": "#ba1a1a",
+              "surface-variant": "#dae2fd",
+              "primary-fixed": "#e1e0ff",
+              "on-secondary-container": "#57657a",
+              "secondary": "#515f74",
+              "inverse-on-surface": "#eef0ff",
+              "on-secondary-fixed": "#0d1c2e",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#2f2ebe",
+              "secondary-fixed": "#d5e3fc",
+              "surface-container": "#eaedff",
+              "on-error-container": "#93000a",
+              "on-background": "#131b2e",
+              "on-secondary": "#ffffff",
+              "surface": "#faf8ff",
+              "surface-tint": "#494bd6",
+              "outline-variant": "#c7c4d7",
+              "on-primary-container": "#fffbff",
+              "on-error": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 bg-slate-900 dark:bg-black docked left-0 h-screen w-20 hover:w-64 transition-all duration-300 z-40 shadow-2xl overflow-hidden group">
+<div class="px-6 mb-10 flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-indigo-500 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-white text-sm" data-icon="architecture">architecture</span>
+</div>
+<span class="text-indigo-400 font-bold tracking-widest uppercase text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Architectural Ledger</span>
+</div>
+<nav class="flex-1 px-3 space-y-2">
+<!-- Active state: Orders -->
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg bg-indigo-600/10 text-indigo-400 border-r-4 border-indigo-500 font-bold transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-manrope tracking-tight text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Orders</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope tracking-tight text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span class="font-manrope tracking-tight text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Sales</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-manrope tracking-tight text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Products</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-manrope tracking-tight text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Customers</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="warehouse">warehouse</span>
+<span class="font-manrope tracking-tight text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-manrope tracking-tight text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Staff</span>
+</a>
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-manrope tracking-tight text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Analytics</span>
+</a>
+</nav>
+<div class="px-3 mt-auto">
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-manrope tracking-tight text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Settings</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center h-20 px-12 ml-20 w-[calc(100%-5rem)] fixed top-0 z-30 bg-[#faf8ff] dark:bg-slate-950">
+<div class="flex items-center gap-8">
+<h1 class="font-manrope text-2xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Order History</h1>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+<input class="bg-surface-container-highest border-none rounded-full py-2.5 pl-12 pr-6 text-sm w-96 font-inter focus:ring-2 focus:ring-indigo-500/20 transition-all" placeholder="Search orders, invoices..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 text-slate-500 font-inter text-sm font-semibold hover:text-indigo-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 hover:text-indigo-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-[#faf8ff]"></span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-900">Julian Casablancas</p>
+<p class="text-[10px] text-slate-500 font-medium">Senior Manager</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" data-alt="portrait of a professional man in a minimal office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR1ptENdL9lC7b7Q-D5lbxM-d_mynGTNqol3mgA0uJhibIYZ49iq5LFuUl5o7ztV6XyH0qyRO_GD2vdJHJ_RvN4qf_-w0_RhZpsE7RI95lIhojmTkldJq9SXj8A9oCXA7joR3aN7_8c7GmCA3F88N7e5G5SDN2lFm0BWsw-vEEBxzdiUUl1Q9BkUjxkxqJClZZNu_BP86LO5Z_LgL1veP3VPmsOC8oJtKi_XvIjlToqw83dHb91fPxA6UdUs_DsLwAnJGgWAp1"/>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary-container text-white px-6 py-2.5 rounded-xl font-inter text-sm font-semibold shadow-lg shadow-primary/20 transition-all active:scale-95">
+                New Sale
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-20 pt-24 px-12 pb-12 min-h-screen">
+<!-- Advanced Filtering Section -->
+<section class="mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-wrap items-end gap-6 border border-outline-variant/10">
+<div class="flex flex-col gap-2">
+<label class="text-[10px] uppercase font-bold tracking-widest text-secondary font-label">Date Range</label>
+<div class="flex items-center bg-surface-container-low rounded-lg px-4 py-2 gap-3 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-indigo-500 text-sm" data-icon="calendar_month">calendar_month</span>
+<span class="text-sm font-medium text-slate-700">Oct 01 - Oct 31, 2023</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[10px] uppercase font-bold tracking-widest text-secondary font-label">Order Status</label>
+<select class="bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-700 py-2 pl-4 pr-10 focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>All Statuses</option>
+<option>Paid</option>
+<option>Refunded</option>
+<option>Partially Paid</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[10px] uppercase font-bold tracking-widest text-secondary font-label">Staff Member</label>
+<select class="bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-700 py-2 pl-4 pr-10 focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>All Staff</option>
+<option>Sarah Jenkins</option>
+<option>Marcus Aurelius</option>
+<option>Lena Headey</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[10px] uppercase font-bold tracking-widest text-secondary font-label">Payment</label>
+<select class="bg-surface-container-low border-none rounded-lg text-sm font-medium text-slate-700 py-2 pl-4 pr-10 focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>All Methods</option>
+<option>Credit Card</option>
+<option>Cash</option>
+<option>Bank Transfer</option>
+</select>
+</div>
+<button class="ml-auto flex items-center gap-2 bg-slate-900 text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    Apply Filters
+                </button>
+</div>
+</section>
+<!-- Order Table -->
+<section class="bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm border border-outline-variant/10">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-8 py-5 text-[11px] uppercase tracking-[0.1em] font-bold text-secondary font-label">Order ID</th>
+<th class="px-6 py-5 text-[11px] uppercase tracking-[0.1em] font-bold text-secondary font-label">Date &amp; Time</th>
+<th class="px-6 py-5 text-[11px] uppercase tracking-[0.1em] font-bold text-secondary font-label">Customer</th>
+<th class="px-6 py-5 text-[11px] uppercase tracking-[0.1em] font-bold text-secondary font-label">Staff Member</th>
+<th class="px-6 py-5 text-[11px] uppercase tracking-[0.1em] font-bold text-secondary font-label">Total Amount</th>
+<th class="px-6 py-5 text-[11px] uppercase tracking-[0.1em] font-bold text-secondary font-label">Status</th>
+<th class="px-6 py-5 text-[11px] uppercase tracking-[0.1em] font-bold text-secondary font-label">Payment</th>
+<th class="px-8 py-5 text-[11px] uppercase tracking-[0.1em] font-bold text-secondary font-label text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-8 py-5 font-headline font-bold text-slate-900">#ORD-90210</td>
+<td class="px-6 py-5">
+<p class="text-sm font-semibold text-slate-700">Oct 24, 2023</p>
+<p class="text-xs text-slate-400">02:45 PM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-xs">EK</div>
+<span class="text-sm font-semibold text-slate-700">Eleanor Kade</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600 font-medium">Marcus Aurelius</td>
+<td class="px-6 py-5 font-headline font-extrabold text-slate-900 text-lg">$2,450.00</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Paid
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="credit_card">credit_card</span>
+<span class="text-xs font-medium text-slate-500">•••• 4242</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-indigo-600 text-xs font-bold hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="receipt_long">receipt_long</span>
+                                    View Invoice
+                                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low/30 hover:bg-primary/5 transition-colors group">
+<td class="px-8 py-5 font-headline font-bold text-slate-900">#ORD-90211</td>
+<td class="px-6 py-5">
+<p class="text-sm font-semibold text-slate-700">Oct 24, 2023</p>
+<p class="text-xs text-slate-400">01:12 PM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 font-bold text-xs">JW</div>
+<span class="text-sm font-semibold text-slate-700">Jasper White</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600 font-medium">Lena Headey</td>
+<td class="px-6 py-5 font-headline font-extrabold text-slate-900 text-lg">$892.40</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                    Refunded
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="payments">payments</span>
+<span class="text-xs font-medium text-slate-500">Cash Sale</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-indigo-600 text-xs font-bold hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="receipt_long">receipt_long</span>
+                                    View Invoice
+                                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-8 py-5 font-headline font-bold text-slate-900">#ORD-90212</td>
+<td class="px-6 py-5">
+<p class="text-sm font-semibold text-slate-700">Oct 23, 2023</p>
+<p class="text-xs text-slate-400">11:55 AM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 font-bold text-xs">MM</div>
+<span class="text-sm font-semibold text-slate-700">Mila Moon</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600 font-medium">Sarah Jenkins</td>
+<td class="px-6 py-5 font-headline font-extrabold text-slate-900 text-lg">$1,100.00</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                    Partial
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="account_balance">account_balance</span>
+<span class="text-xs font-medium text-slate-500">Bank Transfer</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-indigo-600 text-xs font-bold hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="receipt_long">receipt_long</span>
+                                    View Invoice
+                                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low/30 hover:bg-primary/5 transition-colors group">
+<td class="px-8 py-5 font-headline font-bold text-slate-900">#ORD-90213</td>
+<td class="px-6 py-5">
+<p class="text-sm font-semibold text-slate-700">Oct 23, 2023</p>
+<p class="text-xs text-slate-400">09:10 AM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">DR</div>
+<span class="text-sm font-semibold text-slate-700">Derek Rye</span>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600 font-medium">Marcus Aurelius</td>
+<td class="px-6 py-5 font-headline font-extrabold text-slate-900 text-lg">$5,670.00</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Paid
+                                </span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="credit_card">credit_card</span>
+<span class="text-xs font-medium text-slate-500">•••• 9811</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-indigo-600 text-xs font-bold hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="receipt_long">receipt_long</span>
+                                    View Invoice
+                                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-8 py-4 bg-surface-container-low flex justify-between items-center">
+<p class="text-xs font-medium text-slate-500 font-label uppercase tracking-widest">Showing 1-4 of 1,248 Transactions</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-xl flex items-center justify-center bg-white border border-outline-variant/20 text-slate-400 hover:text-indigo-600 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-xl flex items-center justify-center bg-indigo-600 text-white font-bold text-xs shadow-md shadow-indigo-200">1</button>
+<button class="w-10 h-10 rounded-xl flex items-center justify-center bg-white border border-outline-variant/20 text-slate-600 font-bold text-xs hover:border-indigo-400 transition-colors">2</button>
+<button class="w-10 h-10 rounded-xl flex items-center justify-center bg-white border border-outline-variant/20 text-slate-600 font-bold text-xs hover:border-indigo-400 transition-colors">3</button>
+<button class="w-10 h-10 rounded-xl flex items-center justify-center bg-white border border-outline-variant/20 text-slate-400 hover:text-indigo-600 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Contextual Quick Stats Bento -->
+<section class="mt-10 grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="col-span-1 bg-indigo-600 p-6 rounded-3xl text-white shadow-xl shadow-indigo-100 flex flex-col justify-between overflow-hidden relative group">
+<div class="relative z-10">
+<p class="text-[10px] uppercase font-bold tracking-[0.2em] text-indigo-200 mb-1">Total Sales (OCT)</p>
+<h3 class="font-headline font-black text-3xl">$124,500</h3>
+</div>
+<div class="flex items-center gap-2 mt-4 relative z-10">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold">+12.5% from last month</span>
+</div>
+<!-- Decorative element -->
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-3xl border border-outline-variant/20 shadow-sm flex flex-col justify-between">
+<div>
+<p class="text-[10px] uppercase font-bold tracking-[0.2em] text-secondary mb-1">Refund Rate</p>
+<h3 class="font-headline font-black text-3xl text-slate-900">1.2%</h3>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full mt-4">
+<div class="bg-rose-500 h-full rounded-full w-[1.2%]"></div>
+</div>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-3xl border border-outline-variant/20 shadow-sm flex flex-col justify-between">
+<div>
+<p class="text-[10px] uppercase font-bold tracking-[0.2em] text-secondary mb-1">Active Staff</p>
+<div class="flex -space-x-3 mt-2">
+<img alt="Staff" class="w-8 h-8 rounded-full border-2 border-white" data-alt="professional staff member portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeO1MmCqg1UWv5Ria5-HjJsP14sr2diy-N1PRM5n6XNAh3blWprjUAGAijqgX1V2bsEx0i6L3UxxHq1j2sZnW2KuqfUYtAh1JPm1PuCwlzVk946DKHBnMVza5BXxhfjiqg-ktb4tm__f5aJJd88ticpq5_tL0JNGXlUWbPUWs7Iy5OuOZPNW4bGZwGVghREDreW-Wt_BGeubftOHcN49F3L4vgkU9Ah1fLPPnmDI3yJx68Je654Tng9R-ebKd20x3HfecyWOH1"/>
+<img alt="Staff" class="w-8 h-8 rounded-full border-2 border-white" data-alt="professional staff member portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4kzfY1ZnZJWrPvFb9UMEVl496a4j4I6C_rZfPVgaceAnpD3MYEAM-J3qh65aSL4wEhaC3awefrJMVu_a_TKgcwercim48la3vdLfU1IUyrH4cscKFKxkq_0i1_JKZY3j5GyR066fmLAqVdiw61GKGu-Ws-HKg3Df5uftnF80v_3shsiM5pLInn5ybppJb3AXpM4gkwlmfRVy0Yq7s35-7pW8lyniAjEPcXtEz2nwthsIp0pmCZDyCl2S4dPFGw9YXUeHGDeeQ"/>
+<img alt="Staff" class="w-8 h-8 rounded-full border-2 border-white" data-alt="professional staff member portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrb1L8znrmJYEqYp2TRfIa0lKGrA4yZItWREY93lQXKe1m7vZUoAKciXcTOBVO7WNKKQTymc9Fu1HEYxND9jRNI_koUCyL_lPRymqmB4KYqx9w-5E7x7nzFrr_qX1YHE5_PeeIhPzVj0qfvujXBFBJ-BoQJPiOG863ivW6OqTpUZxVz7IE9mzapprlicZo5i2G_aAuUxp0Tr6U_c0_q9P1x-2qr6sDKToOKj6vZyeAxRk9tBHm0hdFZkTCR-vXJYAccC5mcd9o"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500">+4</div>
+</div>
+</div>
+<p class="text-xs font-bold text-slate-900 mt-4">7 Members Logged In</p>
+</div>
+<div class="col-span-1 glass-panel p-6 rounded-3xl border border-primary/10 shadow-sm flex flex-col justify-between bg-white/40">
+<div class="flex justify-between items-start">
+<p class="text-[10px] uppercase font-bold tracking-[0.2em] text-secondary mb-1">Export Data</p>
+<span class="material-symbols-outlined text-indigo-500" data-icon="ios_share">ios_share</span>
+</div>
+<button class="w-full py-3 bg-white border-2 border-slate-100 rounded-xl text-xs font-bold text-slate-900 hover:border-indigo-200 transition-colors uppercase tracking-widest mt-4">
+                    Download CSV
+                </button>
+</div>
+</section>
+</main>
+<!-- FAB Action (Contextual) -->
+<div class="fixed bottom-10 right-10 z-50">
+<button class="w-16 h-16 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+<span class="absolute right-20 bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Create Transaction</span>
+</button>
+</div>
+</body></html>

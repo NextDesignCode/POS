@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory Management | Architectural Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#ffb783",
+                        "primary": "#4648d4",
+                        "outline": "#767586",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#131b2e",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "tertiary-container": "#b55d00",
+                        "background": "#faf8ff",
+                        "primary-container": "#6063ee",
+                        "surface-dim": "#d2d9f4",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "surface-container-low": "#f2f3ff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "tertiary": "#904900",
+                        "inverse-surface": "#283044",
+                        "inverse-primary": "#c0c1ff",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface-variant": "#464554",
+                        "surface-container-high": "#e2e7ff",
+                        "on-tertiary-fixed": "#301400",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#d5e3fc",
+                        "on-primary-fixed": "#07006c",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#dae2fd",
+                        "primary-fixed": "#e1e0ff",
+                        "on-secondary-container": "#57657a",
+                        "secondary": "#515f74",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary-fixed": "#d5e3fc",
+                        "surface-container": "#eaedff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#131b2e",
+                        "on-secondary": "#ffffff",
+                        "surface": "#faf8ff",
+                        "surface-tint": "#494bd6",
+                        "outline-variant": "#c7c4d7",
+                        "on-primary-container": "#fffbff",
+                        "on-error": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .headline { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #dae2fd; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 bg-slate-900 dark:bg-black docked left-0 h-screen w-20 hover:w-64 transition-all duration-300 z-40 shadow-2xl overflow-hidden group">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-indigo-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-sm">architecture</span>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+<p class="text-indigo-400 font-bold tracking-widest uppercase text-xs">Architectural Ledger</p>
+<p class="text-slate-500 text-[10px]">Premium POS v1.0</p>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<!-- Dashboard -->
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="dashboard">dashboard</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-manrope tracking-tight text-sm font-medium">Dashboard</span>
+</a>
+<!-- Sales -->
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="point_of_sale">point_of_sale</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-manrope tracking-tight text-sm font-medium">Sales</span>
+</a>
+<!-- Products (Active) -->
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg bg-indigo-600/10 text-indigo-400 border-r-4 border-indigo-500 font-bold transition-colors group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="inventory_2">inventory_2</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-manrope tracking-tight text-sm font-medium">Products</span>
+</a>
+<!-- Orders -->
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="shopping_cart">shopping_cart</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-manrope tracking-tight text-sm font-medium">Orders</span>
+</a>
+<!-- Customers -->
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="group">group</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-manrope tracking-tight text-sm font-medium">Customers</span>
+</a>
+<!-- Inventory -->
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="warehouse">warehouse</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-manrope tracking-tight text-sm font-medium">Inventory</span>
+</a>
+</nav>
+<div class="px-3 mt-auto">
+<a class="flex items-center gap-4 px-3 py-3 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="settings">settings</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-manrope tracking-tight text-sm font-medium">Settings</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar (Execution from JSON) -->
+<header class="flex justify-between items-center h-20 px-12 ml-20 w-[calc(100%-5rem)] bg-[#faf8ff] dark:bg-slate-950 docked top-0 w-full z-30">
+<div class="flex items-center gap-8 flex-1">
+<h1 class="font-manrope text-2xl font-black text-slate-900 dark:text-slate-100">Architectural Ledger</h1>
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-xl py-2.5 pl-12 pr-4 text-sm font-inter focus:ring-2 focus:ring-indigo-500/20 transition-all" placeholder="Search inventory, SKU, or categories..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-inter text-sm font-semibold tracking-wide hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Sale
+            </button>
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:text-indigo-500 transition-colors" data-icon="notifications">notifications</span>
+<div class="h-8 w-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant/30">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional headshot of a middle-aged creative director with a minimalist grey studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA34eN8RpQ7gqvKaEF7rfNX2RIpyEumOQ-0xAdP97DDKsj-gSPi5eqz_WxoAfgm_URrnPJwesbguAX_bNOgCwzYJ88ZbZtm_PpOzEBkGX_nW6qrlGhdb7E6z6MQ2gPlfbTyxsnYuxZIaQengGnIb1ydhwg6EZkHtpWT_gsIQ8X8HalFRR7TyuuC8sHg_MZFtKtNGEdHiCQp5_MOLSZUz8KUN2EBvbjnGnD1K0OjoF1Bvh18lXZGUWRyj7H8gQ7OJQfLWKUY6I3A"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-20 pt-4 pb-12 px-12">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-10">
+<div>
+<nav class="flex items-center gap-2 text-xs font-label font-medium text-slate-400 uppercase tracking-widest mb-2">
+<span>Products</span>
+<span class="material-symbols-outlined text-[10px]">chevron_right</span>
+<span class="text-primary">Inventory Master</span>
+</nav>
+<h2 class="font-headline text-4xl font-extrabold text-on-surface tracking-tight">Stock Repository</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-lowest text-on-surface-variant border border-outline-variant/20 rounded-xl font-label text-sm font-semibold hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="file_upload">file_upload</span>
+                    Export CSV
+                </button>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-primary text-on-primary rounded-xl font-label text-sm font-bold shadow-xl shadow-primary/20 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-lg">inventory</span>
+                    Add New Product
+                </button>
+</div>
+</div>
+<!-- Filter Bar (Bento-lite Layout) -->
+<section class="grid grid-cols-12 gap-4 mb-8">
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-2 rounded-2xl flex items-center gap-2 shadow-sm">
+<div class="flex items-center px-4 py-2 bg-surface-container-low rounded-xl gap-3 flex-1">
+<span class="text-xs font-label font-bold text-slate-400 uppercase tracking-tighter">Category</span>
+<select class="bg-transparent border-none text-sm font-semibold text-on-surface focus:ring-0 cursor-pointer w-full">
+<option>All Departments</option>
+<option>Apparel &amp; Textiles</option>
+<option>Hardware Components</option>
+<option>Artisan Tools</option>
+</select>
+</div>
+<div class="flex items-center px-4 py-2 bg-surface-container-low rounded-xl gap-3 flex-1">
+<span class="text-xs font-label font-bold text-slate-400 uppercase tracking-tighter">Status</span>
+<select class="bg-transparent border-none text-sm font-semibold text-on-surface focus:ring-0 cursor-pointer w-full">
+<option>Active Status</option>
+<option>In Stock</option>
+<option>Low Stock</option>
+<option>Out of Stock</option>
+</select>
+</div>
+<div class="flex items-center px-4 py-2 bg-surface-container-low rounded-xl gap-3 flex-1">
+<span class="text-xs font-label font-bold text-slate-400 uppercase tracking-tighter">Price Range</span>
+<select class="bg-transparent border-none text-sm font-semibold text-on-surface focus:ring-0 cursor-pointer w-full">
+<option>Any Price</option>
+<option>$0 - $100</option>
+<option>$100 - $500</option>
+<option>$500+</option>
+</select>
+</div>
+<button class="bg-on-surface text-surface-container-lowest p-3 rounded-xl hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined block">tune</span>
+</button>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-primary-container/10 p-4 rounded-2xl flex justify-between items-center border border-primary-container/20">
+<div>
+<p class="text-[10px] font-label font-black text-primary uppercase tracking-[0.2em]">Inventory Health</p>
+<p class="font-headline text-lg font-bold text-primary">84.2% Optimal</p>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-emerald-500"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-amber-500"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-rose-500"></div>
+</div>
+</div>
+</section>
+<!-- Batch Actions Header (Visible when items selected - Mocked) -->
+<div class="mb-4 flex items-center justify-between px-6 py-3 bg-surface-container-high/50 rounded-xl hidden">
+<div class="flex items-center gap-4">
+<p class="text-sm font-semibold text-on-surface-variant">4 items selected</p>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<button class="text-sm font-bold text-primary hover:underline">Edit Price</button>
+<button class="text-sm font-bold text-primary hover:underline">Update Status</button>
+<button class="text-sm font-bold text-error hover:underline">Delete Batch</button>
+</div>
+<button class="text-slate-400 hover:text-on-surface">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<!-- Inventory Table Section -->
+<div class="bg-surface-container-lowest rounded-[2rem] shadow-sm overflow-hidden border border-outline-variant/10">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="py-5 px-8 w-10">
+<input class="rounded-md border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</th>
+<th class="py-5 px-4 text-[11px] font-label font-black text-slate-400 uppercase tracking-widest">Product Entity</th>
+<th class="py-5 px-4 text-[11px] font-label font-black text-slate-400 uppercase tracking-widest">SKU Identity</th>
+<th class="py-5 px-4 text-[11px] font-label font-black text-slate-400 uppercase tracking-widest">Classification</th>
+<th class="py-5 px-4 text-[11px] font-label font-black text-slate-400 uppercase tracking-widest text-right">Valuation</th>
+<th class="py-5 px-4 text-[11px] font-label font-black text-slate-400 uppercase tracking-widest">Availability</th>
+<th class="py-5 px-8 text-[11px] font-label font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="py-5 px-8">
+<input class="rounded-md border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-5 px-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high overflow-hidden shrink-0 shadow-inner">
+<img alt="Modern Watch" class="w-full h-full object-cover" data-alt="minimalist overhead shot of a premium silver watch with a white face on a neutral marble surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO6M-jLr7c3HBmGKryxQiu1zHfRJJaPa9_G5_U5_vCRFd_I9QA54sn_nIn4U3-cwcFim1JK2l3DWjmYOJ2e3uCQymyjjLjvKSQPEXDN2ERzUGyN01r4Lj7tj65wa7YaPV9_TMw34gcgk3-DSyJ4gQRw2z1Jfxk3iUbntEZntWL6dBkKNi0mXWszMTdquNLm4Bo_F23xc8U_02vY0FocSuziIyv0EmbwliTpcxodYckQCJYDG-cTNvwsXyPXYx4o4tEIQKs82Hl"/>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Aeon Minimalist Chrono</p>
+<p class="text-xs text-slate-400 font-label italic">Brushed steel finish</p>
+</div>
+</div>
+</td>
+<td class="py-5 px-4 text-sm font-mono font-medium text-secondary">AEO-772-SLV</td>
+<td class="py-5 px-4">
+<span class="px-3 py-1 bg-surface-container-high text-on-secondary-container text-[10px] font-bold uppercase tracking-wider rounded-full">Accessories</span>
+</td>
+<td class="py-5 px-4 text-right">
+<p class="font-manrope font-bold text-on-surface">$249.00</p>
+</td>
+<td class="py-5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+<span class="text-sm font-semibold text-emerald-700">In Stock</span>
+<span class="text-[11px] text-slate-400">(142 units)</span>
+</div>
+</td>
+<td class="py-5 px-8 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="py-5 px-8">
+<input class="rounded-md border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-5 px-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high overflow-hidden shrink-0 shadow-inner">
+<img alt="Running Shoes" class="w-full h-full object-cover" data-alt="vibrant red running shoes floating in mid-air against a soft grey studio background with professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeIfSE13HyXeRM47npO2m2qLZmPcnF4CJpt0Qft3YlcsgE1bETzUuZte-5XpEu6cValz5XHqCgcmdIC6OoK7cqylHdjuFzT5MvH5iUXY2SgxJsX5HikpebXOkV4t6gMC1bZZ2pRB38xhNaNCj8gy8_0oSYxv19tKVl3lDAkj_7eW2MblBjfwYvRsebyNRyZGqXSzP3FZkfAkjMAESCYbMowS6GFV91qEBxX2lCCVwn5cJCuJuWdrpzFAGLYzV9rZCmbKYkt5f8"/>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Velocity Pro Runners</p>
+<p class="text-xs text-slate-400 font-label italic">Scarlet Edition</p>
+</div>
+</div>
+</td>
+<td class="py-5 px-4 text-sm font-mono font-medium text-secondary">VEL-004-RED</td>
+<td class="py-5 px-4">
+<span class="px-3 py-1 bg-surface-container-high text-on-secondary-container text-[10px] font-bold uppercase tracking-wider rounded-full">Footwear</span>
+</td>
+<td class="py-5 px-4 text-right">
+<p class="font-manrope font-bold text-on-surface">$185.00</p>
+</td>
+<td class="py-5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]"></div>
+<span class="text-sm font-semibold text-amber-700">Low Stock</span>
+<span class="text-[11px] text-slate-400">(8 units)</span>
+</div>
+</td>
+<td class="py-5 px-8 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="py-5 px-8">
+<input class="rounded-md border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-5 px-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high overflow-hidden shrink-0 shadow-inner">
+<img alt="Camera Lens" class="w-full h-full object-cover" data-alt="close-up of a high-end camera lens with reflections of light on the glass, dark professional aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcEIcDMA6tFMyTA6tATuNKv6EDJPHW86joyWf9gCVpCuWraIOAHUub_L2pER02mPObAagbF-4dd_5c13YSH2UreId25h8yQRIs7JUdupjc2eplk0g9W67SBrgiDd6_mGb24FZsm2p2aMrDmO9BzRHNCXiy8c8NSowXf5l8ja6QD45zE2HYLmtSThfiSspvs0tONzgwdGNru6E6HREtQUODzm026aCK-KIP_6CQ7bo6e-UtmtcH6YY9cc8AHu_nKBD6vrWvY1IE"/>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Prime 50mm f/1.2</p>
+<p class="text-xs text-slate-400 font-label italic">E-Mount System</p>
+</div>
+</div>
+</td>
+<td class="py-5 px-4 text-sm font-mono font-medium text-secondary">CAM-LEN-991</td>
+<td class="py-5 px-4">
+<span class="px-3 py-1 bg-surface-container-high text-on-secondary-container text-[10px] font-bold uppercase tracking-wider rounded-full">Electronics</span>
+</td>
+<td class="py-5 px-4 text-right">
+<p class="font-manrope font-bold text-on-surface">$1,299.00</p>
+</td>
+<td class="py-5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.5)]"></div>
+<span class="text-sm font-semibold text-rose-700">Out of Stock</span>
+<span class="text-[11px] text-slate-400">(0 units)</span>
+</div>
+</td>
+<td class="py-5 px-8 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-200">
+<td class="py-5 px-8">
+<input class="rounded-md border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-5 px-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high overflow-hidden shrink-0 shadow-inner">
+<img alt="Premium Headphones" class="w-full h-full object-cover" data-alt="luxury wireless headphones on a wooden stand with soft natural window light hitting the leather earcups" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOgn0WlinmCHLFdeTOqfal63MVNisVzqdOQWYSoyVAyPhbP7_YgMJ_hDIcPi09kKtX4E7Tn6gCiz3ojfs1DzN3OG7wmhjgre3aNZJb3ukDCSCRwbC6XMoc1VQnMQmh2ZhRTNxw30QC4zlP2dmdXyYWJtkeqLxQD3dB7AyXkXO282UcraH2Lrxbu1y-Ompa4ktU5mZ52YSfwMvQboURL2TWx6AmDRcGnetM6LLZYeXjynNmqd__atgmXcV4j9VYggCjjwvt3KCf"/>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Aura Studio Cans</p>
+<p class="text-xs text-slate-400 font-label italic">Slate Grey Leather</p>
+</div>
+</div>
+</td>
+<td class="py-5 px-4 text-sm font-mono font-medium text-secondary">AUR-900-AUD</td>
+<td class="py-5 px-4">
+<span class="px-3 py-1 bg-surface-container-high text-on-secondary-container text-[10px] font-bold uppercase tracking-wider rounded-full">Electronics</span>
+</td>
+<td class="py-5 px-4 text-right">
+<p class="font-manrope font-bold text-on-surface">$399.00</p>
+</td>
+<td class="py-5 px-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+<span class="text-sm font-semibold text-emerald-700">In Stock</span>
+<span class="text-[11px] text-slate-400">(32 units)</span>
+</div>
+</td>
+<td class="py-5 px-8 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-white rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="p-2 hover:bg-white rounded-lg transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="px-8 py-5 border-t border-outline-variant/10 flex justify-between items-center bg-surface-container-low/20">
+<p class="text-xs font-label font-medium text-slate-500">Showing <span class="text-on-surface font-bold">1-4</span> of <span class="text-on-surface font-bold">128</span> entries</p>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-slate-400 disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-on-surface text-xs font-bold">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-high text-slate-400">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Float Info (Architectural Detail) -->
+<div class="mt-12 flex gap-8">
+<div class="flex-1 bg-surface-container-high/20 p-6 rounded-3xl border border-outline-variant/10">
+<p class="text-[10px] font-label font-black text-slate-400 uppercase tracking-widest mb-4">Stock Value Trend</p>
+<div class="h-16 flex items-end gap-1">
+<div class="w-full bg-primary/20 h-[40%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[60%] rounded-t-sm"></div>
+<div class="w-full bg-primary h-[80%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[50%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[70%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[45%] rounded-t-sm"></div>
+<div class="w-full bg-primary/20 h-[90%] rounded-t-sm"></div>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-high/20 p-6 rounded-3xl border border-outline-variant/10">
+<p class="text-[10px] font-label font-black text-slate-400 uppercase tracking-widest mb-2">Replenishment Alert</p>
+<p class="font-headline text-lg font-bold text-on-surface mb-1">12 Items Pending Reorder</p>
+<p class="text-xs text-slate-500">Estimated shipment value: <span class="font-bold text-primary">$4,280.00</span></p>
+</div>
+</div>
+</main>
+</body></html>

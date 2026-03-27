@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Architectural Ledger | Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#e0e0ff",
+                        "surface-container-high": "#222a3d",
+                        "surface-tint": "#bdc2ff",
+                        "on-secondary-fixed-variant": "#40446c",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#402d00",
+                        "tertiary-fixed": "#ffdea3",
+                        "on-tertiary-fixed": "#261900",
+                        "primary": "#bdc2ff",
+                        "surface-container-lowest": "#060e20",
+                        "secondary": "#c0c3f3",
+                        "background": "#0b1326",
+                        "surface": "#0b1326",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "secondary-fixed-dim": "#c0c3f3",
+                        "surface-container": "#171f33",
+                        "outline-variant": "#454653",
+                        "on-secondary": "#292d54",
+                        "error-container": "#93000a",
+                        "on-surface": "#dae2fd",
+                        "tertiary-fixed-dim": "#f7bd3e",
+                        "surface-bright": "#31394d",
+                        "on-secondary-container": "#aeb2e0",
+                        "on-primary-container": "#101b8a",
+                        "outline": "#908f9e",
+                        "secondary-fixed": "#e0e0ff",
+                        "on-surface-variant": "#c6c5d5",
+                        "on-primary-fixed": "#000767",
+                        "surface-dim": "#0b1326",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "secondary-container": "#40446c",
+                        "on-error": "#690005",
+                        "inverse-surface": "#dae2fd",
+                        "surface-container-low": "#131b2e",
+                        "inverse-on-surface": "#283044",
+                        "surface-variant": "#2d3449",
+                        "surface-container-highest": "#2d3449",
+                        "on-secondary-fixed": "#14183d",
+                        "on-background": "#dae2fd",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#c08d00",
+                        "inverse-primary": "#4953bc",
+                        "primary-container": "#818cf8",
+                        "on-primary": "#131e8c",
+                        "tertiary": "#f7bd3e",
+                        "on-tertiary-container": "#3e2b00",
+                        "primary-fixed-dim": "#bdc2ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for high-end feel */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #454653; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #818cf8; }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased overflow-hidden">
+<!-- Shared SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-screen w-20 hover:w-64 transition-all duration-300 border-r border-indigo-500/10 bg-slate-950 shadow-[4px_0_24px_rgba(0,0,0,0.5)] flex flex-col h-full py-8 z-50 group">
+<div class="px-6 mb-12 flex items-center overflow-hidden whitespace-nowrap">
+<div class="min-w-[32px] h-8 bg-indigo-500 rounded flex items-center justify-center text-slate-950">
+<span class="material-symbols-outlined font-bold">architecture</span>
+</div>
+<div class="ml-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<h1 class="text-indigo-400 font-bold tracking-tighter">Architectural Ledger</h1>
+<p class="font-manrope uppercase tracking-widest text-[0.6875rem] font-bold text-slate-500">Premium POS</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center px-6 py-4 text-slate-500 hover:text-slate-300 hover:bg-slate-900 transition-colors group/nav" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="ml-6 font-manrope uppercase tracking-widest text-[0.6875rem] font-bold opacity-0 group-hover:opacity-100 transition-opacity">Dashboard</span>
+</a>
+<!-- Transactions (Active - Based on terminal intent) -->
+<a class="flex items-center px-6 py-4 bg-indigo-500/10 text-indigo-400 border-r-2 border-indigo-500 transition-colors group/nav" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="ml-6 font-manrope uppercase tracking-widest text-[0.6875rem] font-bold opacity-0 group-hover:opacity-100 transition-opacity">Transactions</span>
+</a>
+<!-- Inventory -->
+<a class="flex items-center px-6 py-4 text-slate-500 hover:text-slate-300 hover:bg-slate-900 transition-colors group/nav" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="ml-6 font-manrope uppercase tracking-widest text-[0.6875rem] font-bold opacity-0 group-hover:opacity-100 transition-opacity">Inventory</span>
+</a>
+<!-- Customers -->
+<a class="flex items-center px-6 py-4 text-slate-500 hover:text-slate-300 hover:bg-slate-900 transition-colors group/nav" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="ml-6 font-manrope uppercase tracking-widest text-[0.6875rem] font-bold opacity-0 group-hover:opacity-100 transition-opacity">Customers</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center px-6 py-4 text-slate-500 hover:text-slate-300 hover:bg-slate-900 transition-colors group/nav" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="ml-6 font-manrope uppercase tracking-widest text-[0.6875rem] font-bold opacity-0 group-hover:opacity-100 transition-opacity">Settings</span>
+</a>
+</nav>
+<div class="px-6 pt-8 border-t border-white/5 flex items-center overflow-hidden whitespace-nowrap">
+<img alt="User profile" class="w-8 h-8 rounded-full bg-slate-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw-e3DBrZkoYIqmtu6tHLsQ87QHWVmxLH8Dr7-gaiLLtyNoURWwfazSsPgV2ZW31YcXKUQP0pXGBNLry1w-Ihce7wJFg71WDxrLgEb6PSDQxP7Zd21RL33f1mbuiOtKG4OhonOyP-RSXRAfCQ_trdv3eN8K1cNg_8GXhWPV60zeGADz3J5owkcEQZTb_vfVVam2JkCkgwSjuPw7FNkQV5O-9uGx3miN1oFZ3B8RyVEUBfzIsT0NUxyFPY3hFYwYzRjc1wlwt9I"/>
+<div class="ml-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<p class="text-xs font-bold text-slate-300">Admin</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Collapse</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-20 flex flex-col h-screen">
+<!-- Shared TopNavBar Component -->
+<header class="h-16 flex justify-between items-center px-8 w-full bg-slate-900/60 backdrop-blur-xl border-b border-white/5 z-40">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-indigo-400 transition-colors">search</span>
+<input class="bg-surface-container-highest border-none rounded-xl pl-10 pr-4 py-2 text-sm w-80 focus:ring-1 focus:ring-primary transition-all font-manrope text-on-surface-variant" placeholder="Search product or SKU..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 border-r border-white/10 pr-6">
+<button class="text-slate-400 hover:text-indigo-300 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-indigo-400 rounded-full border border-slate-900"></span>
+</button>
+<button class="text-slate-400 hover:text-indigo-300 transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-xl text-sm font-bold tracking-tight hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                    New Sale
+                </button>
+</div>
+</header>
+<!-- POS Terminal Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Category Sidebar (Editorial Style) -->
+<aside class="w-24 bg-surface-container-low flex flex-col items-center py-6 gap-8 border-r border-white/5">
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center transition-all group-hover:scale-105">
+<span class="material-symbols-outlined">grid_view</span>
+</div>
+<span class="font-manrope uppercase tracking-widest text-[10px] font-bold text-indigo-400">All</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest text-slate-500 flex items-center justify-center transition-all group-hover:bg-indigo-500/10 group-hover:text-indigo-300 group-hover:scale-105">
+<span class="material-symbols-outlined">construction</span>
+</div>
+<span class="font-manrope uppercase tracking-widest text-[10px] font-bold text-slate-500 group-hover:text-slate-300">Tools</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest text-slate-500 flex items-center justify-center transition-all group-hover:bg-indigo-500/10 group-hover:text-indigo-300 group-hover:scale-105">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<span class="font-manrope uppercase tracking-widest text-[10px] font-bold text-slate-500 group-hover:text-slate-300">Drafting</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest text-slate-500 flex items-center justify-center transition-all group-hover:bg-indigo-500/10 group-hover:text-indigo-300 group-hover:scale-105">
+<span class="material-symbols-outlined">format_paint</span>
+</div>
+<span class="font-manrope uppercase tracking-widest text-[10px] font-bold text-slate-500 group-hover:text-slate-300">Finishes</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest text-slate-500 flex items-center justify-center transition-all group-hover:bg-indigo-500/10 group-hover:text-indigo-300 group-hover:scale-105">
+<span class="material-symbols-outlined">wallpaper</span>
+</div>
+<span class="font-manrope uppercase tracking-widest text-[10px] font-bold text-slate-500 group-hover:text-slate-300">Surfaces</span>
+</div>
+</aside>
+<!-- Product Grid -->
+<section class="flex-1 p-8 overflow-y-auto bg-surface">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="text-display-lg font-extrabold text-on-surface -tracking-[0.02em] leading-none mb-2">Inventory</h2>
+<p class="font-manrope uppercase tracking-[0.1em] text-[0.6875rem] font-bold text-indigo-400">Premium Curated Catalog</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high text-xs font-bold uppercase tracking-widest text-on-surface hover:bg-surface-bright transition-colors">Popular</button>
+<button class="px-4 py-2 rounded-lg bg-indigo-500 text-slate-950 text-xs font-bold uppercase tracking-widest transition-colors">Recent</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:ring-1 hover:ring-indigo-500/30 transition-all duration-300 cursor-pointer">
+<div class="h-48 overflow-hidden relative">
+<img alt="Drafting Set" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern architectural drafting set with calipers and mechanical pencils on dark slate desk with dramatic shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwFxP_tpKy37kr7yhKSAmsNNi2nw1804QCoQAWrD2e1BbYjRS9j5pYTfsUSsQNjc1NkZl3xyqA37fS1PWPm70Czy9jk2lpEV0Rq_p1Z0KuGg-3rdl4mbA4dvDmvbVjNFNpZlZNmljpgKa_E-AeBNig12Fk3xhffXAJkSTo40wZGw0Bb0n_47ftpKG-Yt_Qlhpcs2F0PWxCHdRcc09OqRIcLrDbN1EU42lE-7wGA_kD4bdH7_fDATO2kxuj1uJuXULxeh5BO7gM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
+<div class="absolute top-3 left-3 px-2 py-1 bg-indigo-500 text-slate-950 text-[10px] font-bold uppercase rounded">Limited</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-on-surface font-semibold text-sm">Monolith Drafting Compass</h3>
+<span class="text-indigo-400 font-bold text-sm">$249.00</span>
+</div>
+<p class="text-on-surface-variant text-[11px] mb-4 uppercase tracking-wider">Series A | Titanium Edition</p>
+<button class="w-full py-2 bg-surface-container-highest text-on-surface text-xs font-bold uppercase tracking-widest rounded-lg group-hover:bg-indigo-500 group-hover:text-slate-950 transition-all">Add to Cart</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:ring-1 hover:ring-indigo-500/30 transition-all duration-300 cursor-pointer">
+<div class="h-48 overflow-hidden relative">
+<img alt="Concrete Slabs" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Brushed concrete sample slabs in various shades of gray arranged artistically with sharp morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIjlto7pbiBTTVUXIgJEszjYsSrIETOtNdJTb2Jy90cIVokqS3lm26YldEWYF4vtVaG3fRUznyHU0jhREvRD5wR2XODQqf9PK-W0xhhQ-j1VeTuIAMc1YYg633QgX-TFTaWLIF_iJqC9JwEJlQAo2EhAK-oda8MI5pMYv8hbpE9_b42O9H5tCTOEVjlLU6lQ0yvhzcy2NiCUHqg8SI5XE_PQqdf7bFawr_QJZYwAiq6w8M9Qz06jgauimelfLFUaYP5F8_gzQj"/>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-on-surface font-semibold text-sm">Brushed Concrete X-L1</h3>
+<span class="text-indigo-400 font-bold text-sm">$84.50</span>
+</div>
+<p class="text-on-surface-variant text-[11px] mb-4 uppercase tracking-wider">Per m² | Premium Finish</p>
+<button class="w-full py-2 bg-surface-container-highest text-on-surface text-xs font-bold uppercase tracking-widest rounded-lg group-hover:bg-indigo-500 group-hover:text-slate-950 transition-all">Add to Cart</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:ring-1 hover:ring-indigo-500/30 transition-all duration-300 cursor-pointer">
+<div class="h-48 overflow-hidden relative">
+<img alt="Architectural Lighting" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Interior architectural lighting fixture with minimalist geometric design throwing soft focused glow on dark wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDokP6sExCETIy0WTLfXelXP82jj_8Dd_aqzERlfHfgBKMKKA_gth3kcFCYs7A7n5cqHE8An9TW0jnXirrjjtjZroSo6-Zyg3Qy7OzniqtwdQwZ4GsuElAauWVnXae_7WF5JqPpThfywGCj08GeiIt-qvfs9ZPCguPXCDRHxZWmDIhYnTwtBBvLmM2059SIPGbHWhKICdDsCyZRZ4fl63RSyXbAy9DRUhEkTG9MKTUS-2OLeG92FpaeOoan9thaJLKizXfvqtrY"/>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-on-surface font-semibold text-sm">Linear Luminary V2</h3>
+<span class="text-indigo-400 font-bold text-sm">$1,120.00</span>
+</div>
+<p class="text-on-surface-variant text-[11px] mb-4 uppercase tracking-wider">Pendant | Smart Integrated</p>
+<button class="w-full py-2 bg-surface-container-highest text-on-surface text-xs font-bold uppercase tracking-widest rounded-lg group-hover:bg-indigo-500 group-hover:text-slate-950 transition-all">Add to Cart</button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:ring-1 hover:ring-indigo-500/30 transition-all duration-300 cursor-pointer">
+<div class="h-48 overflow-hidden relative">
+<img alt="Walnut Vaneer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Close-up of premium dark walnut wood grain with high polish finish reflecting ambient studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuWduatEef8WXb1Ekfi67-w_h1lCrq-JIPYs2myn2VYFPVhHaQJ-nM0_52-rRkdep-jojFjtpqZjG3-ZmcFl-zERXz1mDAHIsPPB01XODMfGyM7J3l98K2XrKSxsxVFOhMMW6TyEOkEX1CKdwDpZb0Ys7TG9i1LWOvOXBl9GrLtkP0CNA6BNAODFkSc_wYN4gKXxFvXxm0npWAVaFXlzQNFeg-dtUFM0gXLcndGHiMh8W5hNKst5DZJggdoO3VWlbDFb_GWFqH"/>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-on-surface font-semibold text-sm">Obsidian Walnut Vaneer</h3>
+<span class="text-indigo-400 font-bold text-sm">$155.00</span>
+</div>
+<p class="text-on-surface-variant text-[11px] mb-4 uppercase tracking-wider">Per Panel | Sustainable</p>
+<button class="w-full py-2 bg-surface-container-highest text-on-surface text-xs font-bold uppercase tracking-widest rounded-lg group-hover:bg-indigo-500 group-hover:text-slate-950 transition-all">Add to Cart</button>
+</div>
+</div>
+<!-- Row 2 -->
+<!-- Product Card 5 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:ring-1 hover:ring-indigo-500/30 transition-all duration-300 cursor-pointer">
+<div class="h-48 overflow-hidden relative">
+<img alt="Laser Measure" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Professional grade digital laser measurement tool resting on blueprint in a dark moody office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAZkf3P8Ls84-K8Cw2F6G819M_YAp3fmTtVY7WuUsnkylDZSN4iSKHgI3l-VtBjpbOwV5DgNx_SsE2xFgMsAtIhDFHE0dmy0RNx51mc_zSJyORtjFbVl5iVkZxt3b6YwStXnA62yO52K0OdiVDVxM3y9CRZm5Xnm-t_h0HODSykpTp4pfE1KAyFYGBa0OUagg53L7FRp4OAqTiSlsxBc-VV48T-ie5NlVgcmZdW3-oe3Tjfm6W8zwf-gLyj2FPXdzRXi9_YEkm"/>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-on-surface font-semibold text-sm">Apex Laser Measure</h3>
+<span class="text-indigo-400 font-bold text-sm">$312.00</span>
+</div>
+<p class="text-on-surface-variant text-[11px] mb-4 uppercase tracking-wider">Precision | Bluetooth</p>
+<button class="w-full py-2 bg-surface-container-highest text-on-surface text-xs font-bold uppercase tracking-widest rounded-lg group-hover:bg-indigo-500 group-hover:text-slate-950 transition-all">Add to Cart</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Cart Panel (Plinth Style) -->
+<aside class="w-[400px] bg-surface-container flex flex-col border-l border-white/5 shadow-[-8px_0_24px_rgba(0,0,0,0.2)]">
+<div class="p-8 pb-4">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline text-headline-md font-semibold text-on-surface">Order Entry</h2>
+<button class="text-slate-500 hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete_sweep</span>
+</button>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center justify-between mb-8 border border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Guest Architectural Firm</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">General Account</p>
+</div>
+</div>
+<button class="text-indigo-400">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+</div>
+<!-- Items List -->
+<div class="flex-1 px-8 overflow-y-auto space-y-6">
+<!-- Cart Item 1 -->
+<div class="flex gap-4 group">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close up architectural tool" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7s_Q7dhMrB640SEGrweP8U2izPUxyR83Y_zDjdqWU3eniak3KFHBQolrHj_GWT0XhmSQQiCKahRmdhlhy60utlGpW-abMrRaZ51k6MRC2rMG4oM8v7oj3nGyuZMlU8HMMijgAkesbPHqLstkTnxUcpKSJtk82eYoe21aFeDgGRv3Umzi_Bwcddosqy7gkY9f2Vowp2t-SkZHJxsW0mzlZgJdOCvGLUS40ZB5AfLdnziunAJKNr_ubC3YADkWr0ZIroQCMiUvG"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="text-sm font-semibold text-on-surface leading-tight">Monolith Drafting Compass</h4>
+<span class="text-sm font-bold text-on-surface">$249.00</span>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">1 Unit</p>
+<div class="flex items-center gap-3">
+<button class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-slate-400 hover:bg-slate-700 transition-colors">-</button>
+<span class="text-xs font-bold">1</span>
+<button class="w-6 h-6 rounded bg-indigo-500/20 text-indigo-400 flex items-center justify-center hover:bg-indigo-500/40 transition-colors">+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="flex gap-4 group">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest flex-shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="concrete slab sample" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5Ajtoo5bvRmpCLQAdbvPXvHdbwx2wdJ9440aMTe7WXBr-_R1Uy6KcFeM2AZNW7v07lwBcS_mKtumzTEjMY65sDHZI-HzI6H38I1EKk6T_r0Id3rbCSl7s15RLgK22zs2w_IOqD9WY93IIH-RZjJmr5rBkFp2eMqe6BlcUTnr5EaZ1AyenPGnEvEAjCbHCIJxXYq42xJvDEa9yTnomH7MwXGmF-2W1z1OJEsiBiZLBo3If5L0VRhOBcm9qKeg6WJjYm5vmBgKo"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between mb-1">
+<h4 class="text-sm font-semibold text-on-surface leading-tight">Brushed Concrete X-L1</h4>
+<span class="text-sm font-bold text-on-surface">$1,014.00</span>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">12 m²</p>
+<div class="flex items-center gap-3">
+<button class="w-6 h-6 rounded bg-surface-container-high flex items-center justify-center text-slate-400 hover:bg-slate-700 transition-colors">-</button>
+<span class="text-xs font-bold">12</span>
+<button class="w-6 h-6 rounded bg-indigo-500/20 text-indigo-400 flex items-center justify-center hover:bg-indigo-500/40 transition-colors">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Totals Section -->
+<div class="p-8 bg-surface-container-high/40 border-t border-white/5">
+<div class="space-y-3 mb-8">
+<div class="flex justify-between items-center">
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500">Subtotal</span>
+<span class="text-sm font-medium text-on-surface">$1,263.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs font-bold uppercase tracking-widest text-slate-500">Sales Tax (8%)</span>
+<span class="text-sm font-medium text-on-surface">$101.04</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-white/5">
+<span class="text-sm font-bold uppercase tracking-[0.2em] text-indigo-400">Grand Total</span>
+<span class="text-xl font-extrabold text-on-surface">$1,364.04</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<button class="flex flex-col items-center justify-center gap-2 py-4 bg-surface-container-highest rounded-xl border border-white/5 hover:bg-surface-bright transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-400 transition-colors">credit_card</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-300">Card</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 py-4 bg-surface-container-highest rounded-xl border border-white/5 hover:bg-surface-bright transition-colors group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-400 transition-colors">payments</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-300">Cash</span>
+</button>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-5 rounded-xl font-extrabold text-sm uppercase tracking-[0.2em] shadow-lg shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                        Complete Sale
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Floating Quick Actions (Suppressed by context on Transactions/Sale screen as per rules, but included if needed for specialized terminal actions) -->
+</body></html>
